@@ -1,0 +1,338 @@
+<!doctype html>
+<!--
+  PROTOTYPE JETABLE. Ne pas mettre en production.
+  Question : comment le visiteur découvre-t-il les coulisses, après l'ouverture du flou au net ?
+  Trois variantes de l'accueil, via ?variant=A|B|C : A panneau, B plan coté, C rideau.
+  Choix : B, le plan coté. A et C restent pour comparaison.
+  Lancer : double-cliquer sur ce fichier. Rien n'est envoyé ni enregistré.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette : accueil « Inspecte-moi »</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202b;--soft:#4b5968;--bg:#e9edf0;--line:#b9c3cc;--blue:#2447d8;--margin:#f3a65a;--pad:#93c47d}
+html{scroll-padding:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;padding-bottom:88px}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+h1,h2,h3{line-height:1.08;text-wrap:balance;letter-spacing:-.02em;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{min-height:52px;padding:0 24px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mono{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:14px}
+#boot{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none;image-rendering:pixelated;transition:opacity .15s}
+#say{position:fixed;left:16px;bottom:76px;z-index:60;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px}
+#say:empty{display:none}
+.note dt{font-weight:650;margin-top:12px}
+.note dt:first-child{margin-top:0}
+.note dd{max-width:46ch}
+
+/* Barre de maquette, hors design évalué */
+.switch{position:fixed;z-index:70;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#000;color:#fff;border-radius:99px;padding:5px;box-shadow:0 6px 24px #0006;font-size:14px;white-space:nowrap}
+.switch button{background:none;border:0;min-width:42px;height:42px;border-radius:99px;padding:0 12px}
+.switch button:hover{background:#333}
+.switch :focus-visible{outline-color:#fff;outline-offset:-3px}
+
+/* ---------- A : panneau ---------- */
+.A{display:grid;grid-template-columns:minmax(0,1fr)}
+.A .page{padding:0 clamp(20px,6vw,96px);max-width:1280px}
+.A header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0}
+.A header strong{font-size:19px}
+.A .hero{padding:clamp(48px,11vh,120px) 0 clamp(56px,10vh,110px)}
+.A h1{font-size:clamp(40px,6.4vw,92px);max-width:13ch}
+.A .hero p{margin:28px 0 32px;max-width:54ch;font-size:20px;color:var(--soft)}
+.A .acts{display:flex;flex-wrap:wrap;gap:12px}
+.A .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 56px;padding:44px 0;border-top:2px solid var(--ink)}
+.A .proj h2{font-size:clamp(28px,3vw,42px)}
+.A .proj p+p{margin-top:12px}
+.A .way{padding:44px 0;border-top:2px solid var(--ink)}
+.A .way h2{font-size:32px;margin-bottom:12px}
+.A .way p{max-width:62ch}
+.A footer{padding:32px 0;color:var(--soft)}
+.A .panel{display:none}
+.A.on{grid-template-columns:minmax(0,1fr) 400px}
+.A.on .panel{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;background:#fff;border-left:1px solid var(--line);z-index:30}
+.A.on [data-n]{cursor:crosshair}
+.A.on [data-n]:hover{outline:2px dashed var(--blue);outline-offset:4px}
+.A.on [data-n].sel{outline:2px solid var(--blue);outline-offset:0;background-color:#2447d81f;box-shadow:0 0 0 10px #f3a65a66}
+.A.on .btn[data-n].sel{background-color:var(--blue)}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.x{background:none;border:0;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+.tree{list-style:none;padding:8px;border-bottom:1px solid var(--line)}
+.tree button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:7px 12px}
+.tree button:hover{background:var(--bg)}
+.tree [aria-current=true]{background:var(--blue);color:#fff}
+.panel .note{padding:20px;overflow:auto;flex:1;padding-bottom:88px}
+@media(max-width:860px){
+  .A .proj{grid-template-columns:minmax(0,1fr)}
+  .A.on{grid-template-columns:minmax(0,1fr);padding-bottom:46vh}
+  .A.on .panel{position:fixed;left:0;right:0;top:auto;bottom:0;height:46vh;border:0;border-top:2px solid var(--ink)}
+  .A.on .tree{display:flex;overflow-x:auto;flex:none;padding:6px}
+  .A.on .tree button{white-space:nowrap;min-height:44px}
+}
+
+/* ---------- B : plan coté ---------- */
+body:has(.B){background:#fff}
+.B{--g:0px;max-width:1240px;margin:auto;padding:0 clamp(16px,3vw,40px)}
+.B .row{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line)}
+.B .cell{position:relative;padding:36px 0}
+.B .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.B h1{font-size:clamp(44px,9.4vw,136px);letter-spacing:-.04em;line-height:.92}
+.B .lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:end}
+.B .lead h2{font-size:clamp(26px,2.9vw,40px)}
+.B .lead div{display:flex;gap:12px;flex-wrap:wrap;justify-content:end}
+.B .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.B .duo article{padding:32px 32px 32px 0;position:relative}
+.B .duo article+article{padding-left:32px;border-left:1px solid var(--line)}
+.B .duo h3{font-size:27px;margin-bottom:14px}
+.B .duo p+p{margin-top:10px}
+.B aside{display:none}
+body:has(.B.on){background:#17408b;color:#fff}
+.B.on{--line:#7f9fdb;--soft:#dbe6ff;max-width:1500px;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:24px 24px}
+.B.on .row{grid-template-columns:minmax(0,1fr) 360px;gap:40px}
+.B.on aside{display:block;padding:32px 0;font-size:15px}
+.B.on .cell{align-self:start;padding-bottom:52px}
+.B.on aside .note{position:relative;padding-left:40px}
+.B.on aside .note+.note{margin-top:24px}
+.B.on aside h4{margin:0 0 4px;font-size:17px}
+.B.on aside p+p{margin-top:4px}
+.B.on aside .proof{margin-top:6px;color:#ffe08a}
+.num,.B.on [data-n]::before{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffe08a;color:#17305f;font:650 14px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:0}
+.num{position:absolute;left:0;top:0}
+.B.on [data-n]{position:relative;outline:1px solid #fff}
+.B.on p[data-n]{max-width:none!important;padding:16px 20px}
+.B.on [data-n]::before{content:attr(data-i);position:absolute;top:-13px;left:-13px;z-index:2}
+.B.on .top::before{left:auto!important;right:-13px}
+.B.on .duo{gap:28px}
+.B.on .duo article{padding:28px 20px 20px;border:0}
+.B.on .btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.B.on .top{padding:14px}
+.B.on :focus-visible{outline:3px solid #fff}
+.B .dim{display:none}
+.B.on .dim{display:flex;align-items:center;gap:10px;position:absolute;left:0;right:0;bottom:12px;color:var(--soft)}
+.B.on .dim::before,.B.on .dim::after{content:"";flex:1;height:9px;background:linear-gradient(var(--soft),var(--soft)) center/100% 1px no-repeat}
+.B.on .dim::before{border-left:1px solid var(--soft)}
+.B.on .dim::after{border-right:1px solid var(--soft)}
+@media(max-width:860px){
+  .B .lead,.B .duo{grid-template-columns:minmax(0,1fr)}
+  .B .lead div{justify-content:start}
+  .B .duo article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .B.on .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .B.on aside{padding-top:0}
+}
+
+/* ---------- C : rideau ---------- */
+.C{position:relative;--x:100%}
+.C .band{min-height:62vh;padding:clamp(40px,8vh,88px) clamp(20px,7vw,120px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.C .b0{min-height:94vh;background:var(--ink);color:#fff}
+.C .b1{background:#f3a65a}
+.C .b2{background:#fff}
+.C .b3{background:#93c47d}
+.C .band>*{max-width:20ch}
+.C h1{font-size:clamp(42px,7.6vw,112px)}
+.C h2{font-size:clamp(34px,5vw,72px)}
+.C .band p{max-width:52ch;margin-top:22px;font-size:19px}
+.C .band .who{margin:0 0 28px;font-size:21px;font-weight:600}
+.C .acts{max-width:none!important;margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.C .b0 .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.C .under{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.C .under .band{background:#fff;color:var(--ink);background-image:radial-gradient(#b9c3cc 1px,transparent 1px);background-size:16px 16px;border-bottom:2px dashed var(--blue)}
+.C .under .band>:not(.card){visibility:hidden}
+.C .under .card{position:absolute;right:clamp(16px,5vw,80px);top:50%;transform:translateY(-50%);width:min(440px,calc(100% - 32px));max-width:none;background:#fff;border:2px solid var(--blue);padding:20px 22px}
+.C .under .card h3{font-size:21px;margin-bottom:12px;color:var(--blue)}
+.C .bar{position:fixed;top:0;bottom:0;left:var(--x);width:4px;margin-left:-4px;background:var(--blue);z-index:30;touch-action:none}
+.C .grip{position:absolute;top:82%;right:0;transform:translateY(-50%);border:0;border-radius:8px 0 0 8px;background:var(--blue);color:#fff;font-weight:600;min-height:56px;padding:0 16px;touch-action:none;cursor:ew-resize;white-space:nowrap}
+.C.flip .grip{right:auto;left:0;border-radius:0 8px 8px 0}
+.C .grip:focus-visible{outline-color:#fff;outline-offset:-5px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="say" role="status"></div>
+<nav class="switch" aria-label="Maquette">
+  <button id="prev" aria-label="Variante précédente">←</button>
+  <span id="label"></span>
+  <button id="next" aria-label="Variante suivante">→</button>
+  <button id="replay">Rejouer</button>
+</nav>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NAMES = { A: 'Panneau', B: 'Plan coté', C: 'Rideau' };
+const q = new URLSearchParams(location.search).get('variant');
+let V = NAMES[q] ? q : 'B', reset;
+const app = $('#app');
+let bootMs = null;
+
+/* Contenu commun. L'accroche est une proposition à confirmer. */
+const T = {
+  who: 'Alexis Le Metayer',
+  job: 'Leader technique freelance, Angular et .NET',
+  h1: 'Je modernise des produits complexes sans arrêter les livraisons.',
+  p1: 'Moderniser sans arrêter de livrer',
+  p1a: 'Un logiciel métier installé sur poste, difficile à faire évoluer. Les nouveaux écrans web s’affichent dans l’ancien et le remplacent progressivement.',
+  p1b: 'Le prix : deux socles à maintenir pendant la transition.',
+  p2: 'Une seule porte d’entrée, bien gardée',
+  p2a: 'Une authentification centralisée à fiabiliser, pour des applications Java, C# et Angular. Le standard d’abord, le sur-mesure en dernier recours.',
+  p2b: 'Le prix : une montée en compétence des équipes.',
+  way: 'Construire vite est important. Construire durablement l’est encore davantage.'
+};
+
+/* Les preuves sont mesurées en direct sur la page. */
+const px = n => Math.round(n) + ' px';
+function rgb(c){ return (c.match(/[\d.]+/g) || [0,0,0]).map(Number); }
+function backOf(el){ for(; el; el = el.parentElement){ const c = rgb(getComputedStyle(el).backgroundColor); if(c.length < 4 || c[3] === 1) return c; } return [255,255,255]; }
+function lum(c){ const [r,g,b] = c.map(v => { v /= 255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*r+.7152*g+.0722*b; }
+function contrast(el){ const a = lum(rgb(getComputedStyle(el).color).slice(0,3)), b = lum(backOf(el).slice(0,3)); return ((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(1).replace('.', ',') + ' pour 1'; }
+const box = el => { const r = el.getBoundingClientRect(); return `${Math.round(r.width)} × ${px(r.height)}`; };
+
+const N = {
+  open: { t: 'Ouverture du flou au net', c: 'La vraie page est là dès le départ. Un calque en dessine une copie pixelisée, puis disparaît.', k: 'Un effet moins riche qu’une scène 3D, mais aucune bibliothèque.', p: () => bootMs ? `Durée mesurée sur votre écran : ${bootMs} ms.` : 'Animation non jouée : vous avez demandé moins de mouvement.' },
+  h1: { t: 'Titre', c: 'Une taille qui suit la largeur de l’écran, avec un minimum et un maximum.', k: 'Moins de contrôle qu’une taille fixée pour chaque écran.', p: el => `Ici : ${px(parseFloat(getComputedStyle(el).fontSize))}, contraste ${contrast(el)}.` },
+  cta: { t: 'Bouton de contact', c: 'Une grande zone cliquable et un libellé qui dit ce qui va se passer.', k: 'Il prend plus de place qu’un simple lien.', p: el => `Zone mesurée : ${box(el)}, contraste ${contrast(el)}.` },
+  p1: { t: 'Projet : migration', c: 'Raconter une décision et son prix plutôt que montrer une capture.', k: 'Moins visuel, mais le client reste anonyme.', p: el => `${el.innerText.trim().split(/\s+/).length} mots pour le projet entier.` },
+  p2: { t: 'Projet : authentification', c: 'La même structure que le premier projet, pour les comparer d’un coup d’œil.', k: 'Moins de liberté de mise en page.', p: el => `Bloc mesuré : ${box(el)}.` },
+  way: { t: 'Façon de travailler', c: 'Une conviction en une phrase, plutôt qu’une liste de valeurs.', k: 'Elle ne remplace pas des exemples.', p: el => `Contraste mesuré : ${contrast(el)}.` }
+};
+const noteHTML = (k, el) => `<dl class="note"><dt>Choix</dt><dd>${N[k].c}</dd><dt>Compromis</dt><dd>${N[k].k}</dd><dt>Preuve</dt><dd>${N[k].p(el)}</dd></dl>`;
+
+let sayT;
+function say(m){ $('#say').textContent = m; clearTimeout(sayT); sayT = setTimeout(() => $('#say').textContent = '', 2600); }
+function contactStub(){ $$('.cta', app).forEach(b => b.addEventListener('click', () => { if(!app.firstElementChild.classList.contains('on')) say('Maquette : aucun message envoyé.'); })); }
+
+/* ---------- Variante A ---------- */
+function VariantA(){
+  app.innerHTML = `<div class="A"><div class="page">
+    <header><strong>${T.who}</strong><button class="btn alt go" aria-pressed="false">Inspecter</button></header>
+    <section class="hero" data-n="open"><h1 data-n="h1">${T.h1}</h1><p>${T.job}. Tout ici a une raison. Vérifiez.</p>
+      <div class="acts"><button class="btn cta" data-n="cta">Proposer une mission</button></div></section>
+    <article class="proj" data-n="p1"><h2>${T.p1}</h2><div><p>${T.p1a}</p><p>${T.p1b}</p></div></article>
+    <article class="proj" data-n="p2"><h2>${T.p2}</h2><div><p>${T.p2a}</p><p>${T.p2b}</p></div></article>
+    <section class="way" data-n="way"><h2>Ma façon de travailler</h2><p>${T.way}</p></section>
+    <footer>Maquette jetable</footer></div>
+    <aside class="panel" aria-label="Inspection"><div class="phead"><strong>Inspection</strong><button class="x">Fermer</button></div>
+      <ol class="tree mono">${Object.keys(N).map(k => `<li><button data-k="${k}">${N[k].t}</button></li>`).join('')}</ol><div class="out" style="display:contents" aria-live="polite"></div></aside></div>`;
+  const root = $('.A'), go = $('.go');
+  function pick(k, scroll){
+    const el = $(`.page [data-n="${k}"]`);
+    $$('.sel').forEach(e => e.classList.remove('sel'));
+    $('.out').innerHTML = noteHTML(k, el);
+    el.classList.add('sel');
+    $$('.tree button').forEach(b => b.setAttribute('aria-current', b.dataset.k === k));
+    if(scroll) el.scrollIntoView({ block: innerWidth <= 860 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function set(on){
+    root.classList.toggle('on', on); go.setAttribute('aria-pressed', on); go.textContent = on ? 'Quitter l’inspection' : 'Inspecter';
+    if(on){ pick('h1'); $('.tree [data-k=h1]').focus({ preventScroll: true }); } else { $$('.sel').forEach(e => e.classList.remove('sel')); go.focus({ preventScroll: true }); }
+  }
+  go.onclick = () => set(!root.classList.contains('on'));
+  $('.x').onclick = () => set(false);
+  $('.tree').onclick = e => { const b = e.target.closest('button'); if(b) pick(b.dataset.k, true); };
+  $('.page').addEventListener('click', e => { const el = e.target.closest('[data-n]'); if(root.classList.contains('on') && el) pick(el.dataset.n); });
+  return () => set(false);
+}
+
+/* ---------- Variante B ---------- */
+function VariantB(){
+  const row = (inner, keys) => `<section class="row"><div class="cell">${inner}<span class="dim mono"></span></div><aside data-keys="${keys}"></aside></section>`;
+  app.innerHTML = `<div class="B">
+    ${row(`<div class="top" data-n="open"><h1 data-n="h1">Alexis<br>Le Metayer</h1><button class="btn alt go" aria-pressed="false">Voir le plan</button></div>`, 'open h1')}
+    ${row(`<div class="lead"><h2>${T.h1}</h2><div><button class="btn cta" data-n="cta">Proposer une mission</button></div></div>`, 'cta')}
+    ${row(`<div class="duo"><article data-n="p1"><h3>${T.p1}</h3><p>${T.p1a}</p><p>${T.p1b}</p></article><article data-n="p2"><h3>${T.p2}</h3><p>${T.p2a}</p><p>${T.p2b}</p></article></div>`, 'p1 p2')}
+    ${row(`<p data-n="way" style="font-size:24px;max-width:36ch">${T.way}</p>`, 'way')}</div>`;
+  const root = $('.B'), go = $('.go'), order = Object.keys(N);
+  $$('[data-n]', root).forEach(e => e.dataset.i = order.indexOf(e.dataset.n) + 1);
+  function fill(){
+    $$('aside', root).forEach(a => a.innerHTML = a.dataset.keys.split(' ').map(k => `<div class="note"><span class="num">${order.indexOf(k) + 1}</span><h4>${N[k].t}</h4><p>${N[k].c}</p><p>Compromis : ${N[k].k[0].toLowerCase() + N[k].k.slice(1)}</p><p class="proof">${N[k].p($(`[data-n="${k}"]`, root))}</p></div>`).join(''));
+    $$('.cell', root).forEach(c => $('.dim', c).textContent = box(c.firstElementChild));
+  }
+  function set(on){ root.classList.toggle('on', on); go.setAttribute('aria-pressed', on); go.textContent = on ? 'Quitter le plan' : 'Voir le plan'; if(on) fill(); }
+  go.onclick = () => set(!root.classList.contains('on'));
+  addEventListener('resize', () => root.classList.contains('on') && fill());
+  return () => set(false);
+}
+
+/* ---------- Variante C ---------- */
+function VariantC(){
+  const bands = under => {
+    const card = k => under ? `<div class="card" data-card="${k}"></div>` : '';
+    return `<section class="band b0"><p class="who">${T.who}, ${T.job.toLowerCase().replace('angular','Angular').replace('.net','.NET')}</p><h1 ${under ? '' : 'data-n="h1"'}>${T.h1}</h1><div class="acts"><button class="btn cta" ${under ? 'tabindex="-1"' : 'data-n="cta"'}>Proposer une mission</button></div>${card('open')}</section>
+    <section class="band b1" ${under ? '' : 'data-n="p1"'}><h2>${T.p1}</h2><p>${T.p1a}</p><p>${T.p1b}</p>${card('p1')}</section>
+    <section class="band b2" ${under ? '' : 'data-n="p2"'}><h2>${T.p2}</h2><p>${T.p2a}</p><p>${T.p2b}</p>${card('p2')}</section>
+    <section class="band b3" ${under ? '' : 'data-n="way"'}><h2>Durable avant tout</h2><p>${T.way}</p>${card('way')}</section>`; };
+  app.innerHTML = `<div class="C"><div class="over">${bands(false)}</div><div class="under">${bands(true)}</div>
+    <div class="bar"><button class="grip" role="slider" aria-label="Montrer les coulisses" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal">Tirer pour inspecter</button></div></div>`;
+  const root = $('.C'), grip = $('.grip');
+  let x = 100, moved = false;
+  function fill(){ $$('[data-card]').forEach(c => { const k = c.dataset.card, el = $(`.over [data-n="${k === 'open' ? 'h1' : k}"]`); c.innerHTML = `<h3>${N[k].t}</h3>${noteHTML(k, el)}`; }); }
+  function set(v){
+    x = Math.max(0, Math.min(100, v)); root.style.setProperty('--x', x + '%');
+    root.classList.toggle('flip', x < 45); root.classList.toggle('on', x < 100);
+    $('.under').inert = x > 99; $('.bar').style.marginLeft = x < 1 ? '0' : '';
+    grip.setAttribute('aria-valuenow', Math.round(100 - x)); grip.setAttribute('aria-valuetext', `${Math.round(100 - x)} % des coulisses visibles`);
+    grip.textContent = x < 100 ? '↔ Coulisses' : 'Tirer pour inspecter';
+  }
+  grip.onpointerdown = e => { moved = false; grip.setPointerCapture(e.pointerId); };
+  grip.onpointermove = e => { if(grip.hasPointerCapture(e.pointerId)){ moved = true; set(e.clientX / root.clientWidth * 100); } };
+  grip.onclick = () => { if(!moved) set(x > 50 ? (innerWidth < 860 ? 0 : 50) : 100); moved = false; };
+  grip.onkeydown = e => { const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key]; if(d){ e.preventDefault(); e.stopPropagation(); set(x + d); } };
+  addEventListener('resize', fill);
+  set(100);
+  const reset = () => set(100); reset.fill = fill; return reset;
+}
+
+function show(v){
+  V = v; $('#boot')?.remove(); reset = { A: VariantA, B: VariantB, C: VariantC }[V](); contactStub();
+  $('#label').textContent = `${V} · ${NAMES[V]}`;
+  try { history.replaceState(null, '', '?variant=' + V); } catch {}
+  return boot();
+}
+
+/* ---------- Ouverture du flou au net ---------- */
+function raster(){
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  g.fillStyle = getComputedStyle(document.body).backgroundColor; g.fillRect(0, 0, c.width, c.height); g.textBaseline = 'middle';
+  const w = document.createTreeWalker(app, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeType === 1 && (n.matches('.under,.panel,aside,.dim')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for(let n; n = w.nextNode();){
+    if(n.nodeType === 1){
+      const r = n.getBoundingClientRect(), s = getComputedStyle(n);
+      if(r.top < c.height && s.backgroundColor !== 'rgba(0, 0, 0, 0)'){ g.fillStyle = s.backgroundColor; g.fillRect(r.left, r.top, r.width, r.height); }
+    } else {
+      const s = getComputedStyle(n.parentElement); g.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; g.fillStyle = s.color;
+      if('letterSpacing' in g) g.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
+      for(const m of n.data.matchAll(/\S+/g)){ const R = document.createRange(); R.setStart(n, m.index); R.setEnd(n, m.index + m[0].length); const r = R.getBoundingClientRect(); if(r.width && r.top < c.height) g.fillText(m[0], r.left, r.top + r.height / 2); }
+    }
+  }
+  return c;
+}
+function pixelate(src, out, size){
+  const w = out.width = Math.ceil(src.width / size), h = out.height = Math.ceil(src.height / size), g = out.getContext('2d');
+  g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function boot(freeze){
+  $('#boot')?.remove(); reset(); scrollTo(0, 0);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches && !freeze){ bootMs = null; reset.fill?.(); return; }
+  const t0 = performance.now(), src = raster(), out = document.createElement('canvas'); out.id = 'boot'; out.setAttribute('aria-hidden', 'true');
+  pixelate(src, out, freeze || 72); document.body.append(out);
+  if(freeze) return;
+  for(const s of [72, 40, 22, 12, 6]){ pixelate(src, out, s); await wait(165); }
+  out.style.opacity = 0; await wait(150); out.remove();
+  bootMs = Math.round(performance.now() - t0); reset.fill?.();
+}
+
+/* ---------- Barre de maquette ---------- */
+const keys = Object.keys(NAMES), goTo = d => show(keys[(keys.indexOf(V) + d + 3) % 3]);
+$('#prev').onclick = () => goTo(-1); $('#next').onclick = () => goTo(1); $('#replay').onclick = () => boot();
+addEventListener('keydown', e => {
+  if(e.key === 'Escape') reset();
+  if(e.target.closest?.('input,textarea,[contenteditable],[role=slider]')) return;
+  if(e.key === 'ArrowLeft') goTo(-1); if(e.key === 'ArrowRight') goTo(1);
+});
+show(V);
+</script>
+</body>
+</html>
