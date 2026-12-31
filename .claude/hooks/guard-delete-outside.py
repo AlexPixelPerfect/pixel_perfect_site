@@ -70,6 +70,13 @@ def segments(command):
     return out
 
 
+def native(path):
+    """On Windows, turn a Git Bash drive path (/c/x) into C:/x, which os.path understands."""
+    if os.name != "nt":
+        return path
+    return re.sub(r"^/([A-Za-z])(?:/|$)", lambda m: m.group(1).upper() + ":/", path)
+
+
 def expand(word, env, local):
     """Expand ~ and $VAR like the shell. None when the value cannot be known before it runs."""
     if "$(" in word or "`" in word:
@@ -86,7 +93,7 @@ def expand(word, env, local):
     s = re.sub(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)", var, s)
     if unknowable:
         return None
-    return s.replace("\0", "$")
+    return native(s.replace("\0", "$"))
 
 
 def under(path, root):

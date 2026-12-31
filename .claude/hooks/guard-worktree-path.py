@@ -67,6 +67,13 @@ def segments(command):
     return out
 
 
+def native(path):
+    """On Windows, turn a Git Bash drive path (/c/x) into C:/x, which os.path understands."""
+    if os.name != "nt":
+        return path
+    return re.sub(r"^/([A-Za-z])(?:/|$)", lambda m: m.group(1).upper() + ":/", path)
+
+
 def expand(word, env):
     """Expand ~, $VAR, ${VAR}. None when a variable is unknown or a substitution is present."""
     s = re.sub(r"^~(?=/|$)", lambda m: env.get("HOME", "~"), word)
@@ -81,7 +88,7 @@ def expand(word, env):
     s = re.sub(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)", var, s)
     if unknown or "$(" in s or "`" in s:
         return None
-    return s
+    return native(s)
 
 
 def worktree_targets(command, cwd, env):
@@ -170,7 +177,7 @@ def toplevel_of(d):
     try:
         r = subprocess.run(["git", "-C", d, "rev-parse", "--show-toplevel"], capture_output=True,
                            text=True, env=env, timeout=10)
-        return r.stdout.strip() if r.returncode == 0 else None
+        return os.path.normpath(r.stdout.strip()) if r.returncode == 0 else None
     except (OSError, subprocess.TimeoutExpired):
         return None
 
