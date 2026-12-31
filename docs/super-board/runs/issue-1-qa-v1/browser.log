@@ -1,0 +1,6 @@
+static desktop {"h1":["Alexis Le Metayer"],"errs":[],"overflow":false,"Zone":"undefined"}
+static tablet {"h1":["Alexis Le Metayer"],"errs":[],"overflow":false,"Zone":"undefined"}
+static mobile {"h1":["Alexis Le Metayer"],"errs":[],"overflow":false,"Zone":"undefined"}
+static no-JS {"h1":["Alexis Le Metayer"],"errs":[]}
+pnpm start responds true
+dev server {"h1":["Alexis Le Metayer"],"errs":[],"overflow":false,"Zone":"undefined"}
