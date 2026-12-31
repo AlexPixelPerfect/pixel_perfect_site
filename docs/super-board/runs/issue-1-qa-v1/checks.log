@@ -1,0 +1,44 @@
+# AC2 mutation: h1 -> h2, test must go red
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |pixel-perfect-site| src/app/app.spec.ts > App > affiche le nom de l'auteur comme titre principal
+AssertionError: expected [] to deeply equal [ 'Alexis Le Metayer' ]
++ []
+      Tests  1 failed (1)
+exit=1
+# restored
+      Tests  1 passed (1)
+exit=0
+
+# AC4 probe: invalid .ts/.html planted in the 3 folders, lint must stay green
+$ eslint .
+exit=0
+# control: same files in src, lint must go red
+$ eslint .
+
+\src\qa-probe.html
+  1:1   error  <img/> element must have a text alternative                                             @angular-eslint/template/alt-text
+  1:18  error  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  1:18  error  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+
+\src\qa-probe.ts
+  1:7   error  'x' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  1:10  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  1:19  error  Unexpected var, use let or const instead  no-var
+  1:23  error  'y' is defined but never used             @typescript-eslint/no-unused-vars
+
+✖ 7 problems (7 errors, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+[ELIFECYCLE] Command failed with exit code 1.
+exit=1
+
+# AC4 builder diff on the 3 folders, staging...f119f10
+0
+
+# zoneless: zone.js in lockfile (installed packages)
+pnpm-lock.yaml:223:      zone.js: ~0.15.0 || ~0.16.0
+pnpm-lock.yaml:227:      zone.js:
+0
+
+# strict type checking (TS 6 default)
+exit=0

@@ -1,0 +1,81 @@
+$ pnpm install --frozen-lockfile
+✓ Lockfile passes supply-chain policies (verified 4m ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +377
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+dependencies:
++ @angular/common 22.3.4
++ @angular/compiler 22.3.4
++ @angular/core 22.3.4
++ @angular/platform-browser 22.3.4
++ @angular/platform-server 22.3.4
++ @angular/router 22.3.4
++ @angular/ssr 22.3.2
++ rxjs 7.8.2
++ tslib 2.9.1
+
+devDependencies:
++ @angular/build 22.3.2
++ @angular/cli 22.3.2
++ @angular/compiler-cli 22.3.4
++ @eslint/js 10.0.1
++ angular-eslint 22.9.0
++ eslint 10.17.0
++ jsdom 31.3.0
++ prettier 3.10.3
++ typescript 6.0.3
++ typescript-eslint 8.79.0
++ vitest 5.1.2
+
+Done in 13.3s using pnpm v11.15.1
+exit=0
+
+$ pnpm lint
+$ eslint .
+exit=0
+
+$ pnpm test
+$ ng test --watch=false
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB |
+init-testbed.js      | init-testbed      |   2.41 kB |
+spec-app-app.js      | spec-app-app      |   1.58 kB |
+vitest-mock-patch.js | vitest-mock-patch | 988 bytes |
+init-compiler.js     | init-compiler     | 166 bytes |
+styles.css           | styles            |  56 bytes |
+
+                     | Initial total     |   9.32 kB
+
+Application bundle generation complete. [3.539 seconds] - 2026-12-31T12:00:01.413Z
+
+
+ RUN  v5.1.2 <worktree>
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:00:02
+   Duration  4.55s (environment 73%, setup 21%, transform 4%, tests 1%, worker 1%)
+
+exit=0
+
+$ pnpm build
+$ ng build
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-OMM32BDR.js    | main          | 140.71 kB |                42.48 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 140.71 kB |                42.48 kB
+
+Prerendered 1 static route.
+Application bundle generation complete. [15.840 seconds] - 2026-12-31T12:00:28.891Z
+
+Output location: <worktree>\dist\pixel-perfect-site
+
+exit=0
+
