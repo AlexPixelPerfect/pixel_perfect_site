@@ -7,3 +7,10 @@
 .claude/super-board/migrations/
 .claude/super-board/upgrade.json
 .claude/settings.json.bak-*
+
+# Angular / Node
+/dist
+/node_modules
+/.angular
+/coverage
+/out-tsc

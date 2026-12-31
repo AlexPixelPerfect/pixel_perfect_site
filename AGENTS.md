@@ -4,7 +4,15 @@ Site vitrine qui présente un développeur indépendant et son savoir-faire de f
 
 ## Commands
 
-Aucune pour l'instant : la stack n'est pas choisie. Ajouter ici les commandes install, dev, test, lint et build dès qu'elle l'est.
+Node 22.22.3+, 24.15+ ou 26+, avec pnpm 11.
+
+| Commande | Usage |
+|---|---|
+| `pnpm install` | installer les dépendances |
+| `pnpm start` | dev, serveur local sur `http://localhost:4200` |
+| `pnpm lint` | ESLint |
+| `pnpm test` | tests Vitest, une seule passe |
+| `pnpm build` | site statique dans `dist/pixel-perfect-site/browser/` |
 
 ## Where things live
 
