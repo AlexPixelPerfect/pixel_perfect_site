@@ -42,7 +42,7 @@ Tirés du profil public de l'auteur. Les problèmes, décisions et résultats re
 | Contenus | Fichiers versionnés dans le dépôt, sans CMS |
 | Tests | Vitest, puis Playwright avec axe pour le parcours et l'accessibilité |
 | Outils | pnpm, GitHub Actions |
-| Hébergement | Hostinger, offre existante : un site de test pour `staging`, un domaine personnel pour `main` |
+| Hébergement | GitHub Pages pour `staging`, visible par tous ; Hostinger, offre existante, sur un domaine personnel pour `main` |
 | Contact | Lien e-mail en première version, sans formulaire |
 
 ## À décider
@@ -51,4 +51,3 @@ Tirés du profil public de l'auteur. Les problèmes, décisions et résultats re
 - Le ton
 - La langue ou les langues du site
 - Le nom de domaine
-- Le site Hostinger à utiliser pour la version de test
