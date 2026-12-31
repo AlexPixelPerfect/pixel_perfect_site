@@ -1,0 +1,323 @@
+Preuves QA v1, ticket #2, code testé c9eeda8
+Passage normal : pnpm lint, pnpm test, pnpm build:pages, pnpm e2e : exit 0 pour les quatre
+Ci-dessous : une panne provoquée par bloc ### (jamais commitée)
+
+### lint-ko: pnpm lint
+$ eslint .
+
+C:\WK\pixel_perfect_site\.claude\worktrees\issue-2-qa\src\app\app.ts
+  8:7   error  'inutile' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  8:16  error  Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+
+✖ 2 problems (2 errors, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.
+### unit-ko: pnpm test
+$ ng test --watch=false
+❯ Building...
+✔ Building...
+Initial chunk files  | Names             |  Raw size
+chunk-CGZBV6BD.js    | -                 |   4.12 kB |
+init-testbed.js      | init-testbed      |   2.41 kB |
+spec-app-app.js      | spec-app-app      |   1.58 kB |
+vitest-mock-patch.js | vitest-mock-patch | 988 bytes |
+init-compiler.js     | init-compiler     | 166 bytes |
+styles.css           | styles            |  56 bytes |
+
+                     | Initial total     |   9.32 kB
+
+Application bundle generation complete. [2.586 seconds] - 2026-12-31T13:05:47.004Z
+
+
+ RUN  v5.1.2 C:/WK/pixel_perfect_site/.claude/worktrees/issue-2-qa
+
+ ❯  pixel-perfect-site  src/app/app.spec.ts (1 test | 1 failed) 65ms
+   ❯ App (1)
+     × affiche le nom de l'auteur comme titre principal 62ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   pixel-perfect-site  src/app/app.spec.ts > App > affiche le nom de l'auteur comme titre principal
+AssertionError: expected [ 'Autre Le Metayer' ] to deeply equal [ 'Alexis Le Metayer' ]
+
+- Expected
++ Received
+
+  [
+-   "Alexis Le Metayer",
++   "Autre Le Metayer",
+  ]
+
+ ❯ src/app/app.spec.ts:11:62
+      9|     const titles = (fixture.nativeElement as HTMLElement).querySelecto…
+     10|
+     11|     expect(Array.from(titles, (title) => title.textContent)).toEqual([…
+       |                                                              ^
+     12|   });
+     13| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:05:47
+   Duration  3.84s (environment 72%, setup 23%, transform 2%, tests 2%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+### budget-ko: pnpm build:pages
+$ ng build --base-href /pixel_perfect_site/
+❯ Building...
+✔ Building...
+Initial chunk files | Names         | Raw size | Estimated transfer size
+main-A3BRJYMP.js    | main          |  1.34 MB |               643.28 kB
+styles-5INURTSO.css | styles        |  0 bytes |                 0 bytes
+
+                    | Initial total |  1.34 MB |               643.28 kB
+
+Prerendered 1 static route.
+Application bundle generation failed. [7.585 seconds] - 2026-12-31T13:06:03.341Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 840.74 kB with a total of 1.34 MB.
+
+
+X [ERROR] bundle initial exceeded maximum budget. Budget 1.00 MB was not met by 340.74 kB with a total of 1.34 MB.
+
+
+[ELIFECYCLE] Command failed with exit code 1.
+### axe-critical: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+·F
+
+  1) [chromium] › e2e\site.spec.ts:22:1 › la page n'a aucune erreur axe sérieuse ou critique ───────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "image-alt",
+    +     "impact": "critical",
+    +     "targets": Array [
+    +       Array [
+    +         "img",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      28 |     .map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(({ target }) => target) }));
+      29 |
+    > 30 |   expect(blocking).toEqual([]);
+         |                    ^
+      31 | });
+      32 |
+        at C:\WK\pixel_perfect_site\.claude\worktrees\issue-2-qa\e2e\site.spec.ts:30:20
+
+    Error Context: test-results\site-la-page-n-a-aucune-erreur-axe-sérieuse-ou-critique-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-la-page-n-a-aucune-erreur-axe-sérieuse-ou-critique-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\site-la-page-n-a-aucune-erreur-axe-sérieuse-ou-critique-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\site.spec.ts:22:1 › la page n'a aucune erreur axe sérieuse ou critique ────────
+  1 passed (4.0s)
+[ELIFECYCLE] Command failed with exit code 1.
+### axe-serious: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+·F
+
+  1) [chromium] › e2e\site.spec.ts:22:1 › la page n'a aucune erreur axe sérieuse ou critique ───────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "targets": Array [
+    +       Array [
+    +         "p",
+    +       ],
+    +     ],
+    +   },
+    + ]
+
+      28 |     .map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(({ target }) => target) }));
+      29 |
+    > 30 |   expect(blocking).toEqual([]);
+         |                    ^
+      31 | });
+      32 |
+        at C:\WK\pixel_perfect_site\.claude\worktrees\issue-2-qa\e2e\site.spec.ts:30:20
+
+    Error Context: test-results\site-la-page-n-a-aucune-erreur-axe-sérieuse-ou-critique-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-la-page-n-a-aucune-erreur-axe-sérieuse-ou-critique-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\site-la-page-n-a-aucune-erreur-axe-sérieuse-ou-critique-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\site.spec.ts:22:1 › la page n'a aucune erreur axe sérieuse ou critique ────────
+  1 passed (3.5s)
+[ELIFECYCLE] Command failed with exit code 1.
+### axe-moderate-ok: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+··
+  2 passed (3.4s)
+### base-ko: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+F·
+
+  1) [chromium] › e2e\site.spec.ts:4:1 › la page répond en 200 et charge ses scripts et ses styles ─
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "404 http://127.0.0.1:4173/main-OMM32BDR.js",
+    +   "échec http://127.0.0.1:4173/main-OMM32BDR.js",
+    +   "404 http://127.0.0.1:4173/styles-5INURTSO.css",
+    +   "échec http://127.0.0.1:4173/styles-5INURTSO.css",
+    + ]
+
+      16 |   expect(response?.status()).toBe(200);
+      17 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    > 18 |   expect(failures).toEqual([]);
+         |                    ^
+      19 |   expect([...loaded]).toEqual(expect.arrayContaining(['script', 'stylesheet']));
+      20 | });
+      21 |
+        at C:\WK\pixel_perfect_site\.claude\worktrees\issue-2-qa\e2e\site.spec.ts:18:20
+
+    Error Context: test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\site.spec.ts:4:1 › la page répond en 200 et charge ses scripts et ses styles ──
+  1 passed (4.4s)
+[ELIFECYCLE] Command failed with exit code 1.
+### script-404: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+F·
+
+  1) [chromium] › e2e\site.spec.ts:4:1 › la page répond en 200 et charge ses scripts et ses styles ─
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "404 http://127.0.0.1:4173/pixel_perfect_site/main-OMM32BDR.js",
+    +   "échec http://127.0.0.1:4173/pixel_perfect_site/main-OMM32BDR.js",
+    + ]
+
+      16 |   expect(response?.status()).toBe(200);
+      17 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    > 18 |   expect(failures).toEqual([]);
+         |                    ^
+      19 |   expect([...loaded]).toEqual(expect.arrayContaining(['script', 'stylesheet']));
+      20 | });
+      21 |
+        at C:\WK\pixel_perfect_site\.claude\worktrees\issue-2-qa\e2e\site.spec.ts:18:20
+
+    Error Context: test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\site.spec.ts:4:1 › la page répond en 200 et charge ses scripts et ses styles ──
+  1 passed (5.4s)
+[ELIFECYCLE] Command failed with exit code 1.
+### style-404: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+F·
+
+  1) [chromium] › e2e\site.spec.ts:4:1 › la page répond en 200 et charge ses scripts et ses styles ─
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "404 http://127.0.0.1:4173/pixel_perfect_site/styles-5INURTSO.css",
+    +   "échec http://127.0.0.1:4173/pixel_perfect_site/styles-5INURTSO.css",
+    + ]
+
+      16 |   expect(response?.status()).toBe(200);
+      17 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    > 18 |   expect(failures).toEqual([]);
+         |                    ^
+      19 |   expect([...loaded]).toEqual(expect.arrayContaining(['script', 'stylesheet']));
+      20 | });
+      21 |
+        at C:\WK\pixel_perfect_site\.claude\worktrees\issue-2-qa\e2e\site.spec.ts:18:20
+
+    Error Context: test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\site-la-page-répond-en-200-f5408-e-ses-scripts-et-ses-styles-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\site.spec.ts:4:1 › la page répond en 200 et charge ses scripts et ses styles ──
+  1 passed (7.2s)
+[ELIFECYCLE] Command failed with exit code 1.
+### retour-vert: pnpm e2e
+$ playwright test
+
+Running 2 tests using 1 worker
+··
+  2 passed (5.1s)
