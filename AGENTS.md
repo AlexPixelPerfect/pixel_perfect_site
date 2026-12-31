@@ -13,6 +13,8 @@ Node 22.22.3+, 24.15+ ou 26+, avec pnpm 11.
 | `pnpm lint` | ESLint |
 | `pnpm test` | tests Vitest, une seule passe |
 | `pnpm build` | site statique dans `dist/pixel-perfect-site/browser/` |
+| `pnpm build:pages` | même build, sous le chemin `/pixel_perfect_site/` de GitHub Pages |
+| `pnpm e2e` | Playwright et axe sur le dernier `build:pages` (une fois : `pnpm exec playwright install chromium`) |
 
 ## Where things live
 
