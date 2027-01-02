@@ -13,7 +13,9 @@ const JOURNEY = [
 ] as const;
 
 async function expectStep(page: Page, [step, place, heading, action]: (typeof JOURNEY)[number]) {
-  await expect(demo(page).getByRole('heading', { level: 3 })).toHaveText(heading);
+  // Dans la zone `status` : un lecteur d'écran annonce chaque écran.
+  const status = demo(page).getByRole('status');
+  await expect(status.getByRole('heading', { level: 3 })).toHaveText(heading);
   await expect(demo(page).locator('.place')).toHaveText(place);
   await expect(demo(page).getByRole('button')).toHaveText(action);
   const current = demo(page).locator('[aria-current="step"] strong');
@@ -41,11 +43,23 @@ test('au clavier, le visiteur suit la connexion et la deuxième application est 
     await expect(button).toBeFocused();
     await expect(button).toHaveCSS('outline-style', 'solid');
     await expect(demo(page).locator('input, textarea, [contenteditable]')).toHaveCount(0);
+    if (step[1] === 'Notes de frais') {
+      await expect(demo(page).getByRole('status')).toContainText('déjà connecté');
+    }
     await page.keyboard.press('Enter');
   }
 
   await expectStep(page, JOURNEY[0]);
   expect(requests).toEqual([]);
+});
+
+test('chaque étape est expliquée', async ({ page }) => {
+  await expect(demo(page).getByRole('listitem')).toHaveText([
+    /La demande.*envoie le visiteur/,
+    /La vérification.*contrôle l’identité/,
+    /Le retour.*jamais un mot de passe/,
+    /La deuxième application.*reconnaît déjà/,
+  ]);
 });
 
 test('la démo est signalée comme une reconstitution sans vrai compte', async ({ page }) => {
