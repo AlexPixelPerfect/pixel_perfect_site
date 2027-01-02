@@ -1,0 +1,12 @@
+Carte #9, QA v1, code teste : 99d2d55 (src inchange), Chromium seulement
+Avant les tests de QA : lint propre · unitaires 11/11 · e2e 34/34
+Apres : lint propre · e2e 35/35, puis sign-on.spec.ts 25/25 en repetant 5 fois
+Parcours a la souris aux 4 largeurs (1920, 1024, 375, 320) : 5 ecrans, etape en cours juste a chaque fois
+Clavier : Tab, Maj+Tab, Entree et Espace ; aucun piege de focus
+Axe, page entiere : 0 erreur et 0 debordement aux 4 largeurs x 5 ecrans · 0 erreur console ou HTTP
+Reseau pendant le parcours : 0 requete, 0 websocket · 0 cookie, rien en localStorage
+sessionStorage : 1 entree, "ouverture", posee par l'animation d'ouverture (src/index.html:23), pas par la demo
+Sans JavaScript : demo cachee
+Bouton : position fixe a 1920 et 1024 ; il monte de 14 px a 375 entre le 1er et le 2e ecran (texte sur une ligne de plus)
+Double-clic : avance de deux ecrans, "Recommencer" permet de revenir
+Mutations du code, suite e2e : 12 sur 15 detectees avant les tests de QA, 15 sur 15 apres
