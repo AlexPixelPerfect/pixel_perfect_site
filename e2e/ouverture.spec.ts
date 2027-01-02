@@ -78,19 +78,18 @@ test('sur un réseau lent, la page nette n’apparaît pas avant le calque', asy
   expect(firstPaint).toBeGreaterThanOrEqual((await openings())[0].shown);
 });
 
-test('l’ouverture ne se joue qu’une fois par session', async ({ page, browser, baseURL }) => {
+test('l’ouverture ne se joue qu’une fois par session', async ({ page }) => {
   const openings = await watchOpenings(page);
   await page.goto('./');
   expect(await openings()).toHaveLength(1);
   await page.reload();
   expect(await openings()).toEqual([]);
 
-  const context = await browser.newContext({ baseURL });
-  const visitor = await context.newPage();
+  // Un nouvel onglet ouvre une nouvelle session dans le même navigateur.
+  const visitor = await page.context().newPage();
   const again = await watchOpenings(visitor);
   await visitor.goto('./');
   expect(await again()).toHaveLength(1);
-  await context.close();
 });
 
 test('l’ouverture ne se joue pas avec moins d’animations', async ({ page }) => {
@@ -101,13 +100,43 @@ test('l’ouverture ne se joue pas avec moins d’animations', async ({ page }) 
   expect(await openings()).toEqual([]);
 });
 
-test('une action du visiteur retire aussitôt le calque', async ({ page }) => {
-  // Horloge figée : seule l'action peut retirer le calque.
-  await page.clock.install();
-  await page.goto('./');
-  await expect(page.locator('canvas')).toHaveCount(1);
+test('l’ouverture ne se joue pas si le navigateur refuse le stockage', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      get: () => {
+        throw new DOMException('refusé', 'SecurityError');
+      },
+    });
+  });
+  const openings = await watchOpenings(page);
+  await page.goto('./', { waitUntil: 'networkidle' });
 
-  await page.keyboard.press('Tab');
-
-  await expect(page.locator('canvas')).toHaveCount(0);
+  expect(await openings()).toEqual([]);
 });
+
+const actions: Record<string, (page: Page) => Promise<unknown>> = {
+  'une touche': (page) => page.keyboard.press('Tab'),
+  // Clic à la souris, sans l'aide de Playwright : le bouton sous le calque doit le recevoir.
+  'un clic': async (page) => {
+    const button = page.getByRole('button', { name: 'Voir le plan' });
+    const box = await button.boundingBox();
+    await page.mouse.click(box!.x + 5, box!.y + 5);
+    await expect(button).toBeFocused();
+  },
+  'un défilement': (page) => page.mouse.wheel(0, 200),
+  'un redimensionnement': (page) => page.setViewportSize({ width: 900, height: 500 }),
+};
+
+for (const [name, act] of Object.entries(actions)) {
+  test(`${name} retire aussitôt le calque`, async ({ page }) => {
+    // Horloge arrêtée : seule l'action peut retirer le calque.
+    await page.clock.install({ time: 0 });
+    await page.clock.pauseAt(1000);
+    await page.goto('./');
+    await expect(page.locator('canvas')).toHaveCount(1);
+
+    await act(page);
+
+    await expect(page.locator('canvas')).toHaveCount(0);
+  });
+}
