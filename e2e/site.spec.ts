@@ -134,6 +134,51 @@ test.describe('plan annoté', () => {
     for (const [index, line] of narrow.entries()) expect(line).not.toBe(wide[index]);
   });
 
+  for (const width of [1200, 1280, 1920]) {
+    test(`à ${width} px, les notes n'étirent pas les blocs projet`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page);
+      await expect(page.locator('.measure')).toHaveCount(4);
+
+      const heights = () =>
+        page
+          .locator('article')
+          .evaluateAll((blocks) => blocks.map((block) => block.getBoundingClientRect().height));
+      const withNotes = await heights();
+      await page.addStyleTag({ content: '.note { display: none; }' });
+
+      expect(withNotes).toEqual(await heights());
+    });
+  }
+
+  test('à 1920 px, le quadrillage couvre la page de bord à bord', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 800 });
+    await open(page);
+
+    const screenshot = (await page.screenshot({ fullPage: true })).toString('base64');
+    // Une case fait 24 px : chaque carré de 24 px pris dans un coin contient du bleu et des lignes.
+    const colors = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = new OffscreenCanvas(image.width, image.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('canvas indisponible');
+      context.drawImage(image, 0, 0);
+      const [right, bottom] = [image.width - 24, image.height - 24];
+      return [
+        [0, 0],
+        [right, 0],
+        [0, bottom],
+        [right, bottom],
+      ].map(
+        ([x, y]) => new Set(new Uint32Array(context.getImageData(x, y, 24, 24).data.buffer)).size,
+      );
+    }, screenshot);
+
+    for (const count of colors) expect(count).toBeGreaterThan(1);
+  });
+
   for (const way of ['bouton', 'Échap']) {
     test(`${way} ferme le plan et rend le focus au bouton`, async ({ page }) => {
       await open(page);
