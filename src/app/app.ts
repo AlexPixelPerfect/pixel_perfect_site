@@ -1,17 +1,27 @@
-import { Component } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { PLAN_NOTES } from './plan-notes';
 
 @Component({
   selector: 'app-root',
+  imports: [NgTemplateOutlet],
+  host: { '(document:keydown.escape)': 'close()' },
   template: `
-    <main>
+    <main [class.plan]="open()">
       <header>
-        <h1><span>Alexis</span> Le Metayer</h1>
+        <div class="top">
+          <h1 data-mark="1"><span>Alexis</span> Le Metayer</h1>
+          <button #toggle type="button" (click)="open() ? close() : open.set(true)">
+            {{ open() ? 'Fermer le plan' : 'Voir le plan' }}
+          </button>
+        </div>
+        <ng-container [ngTemplateOutlet]="note" [ngTemplateOutletContext]="{ $implicit: 1 }" />
       </header>
       <section>
         <h2>Je modernise des produits complexes sans arrêter les livraisons.</h2>
       </section>
       <section class="projects">
-        <article>
+        <article data-mark="2">
           <h3>Moderniser sans arrêter de livrer</h3>
           <p>
             Un logiciel métier installé sur poste, difficile à faire évoluer. Les nouveaux écrans
@@ -19,7 +29,8 @@ import { Component } from '@angular/core';
           </p>
           <p>Le prix : deux socles à maintenir pendant la transition.</p>
         </article>
-        <article>
+        <ng-container [ngTemplateOutlet]="note" [ngTemplateOutletContext]="{ $implicit: 2 }" />
+        <article data-mark="3">
           <h3>Une seule porte d’entrée, bien gardée</h3>
           <p>
             Une authentification centralisée à fiabiliser, pour des applications Java, C# et
@@ -27,11 +38,39 @@ import { Component } from '@angular/core';
           </p>
           <p>Le prix : une montée en compétence des équipes.</p>
         </article>
+        <ng-container [ngTemplateOutlet]="note" [ngTemplateOutletContext]="{ $implicit: 3 }" />
       </section>
       <section class="way">
-        <p>Construire vite est important. Construire durablement l’est encore davantage.</p>
+        <p data-mark="4">
+          Construire vite est important. Construire durablement l’est encore davantage.
+        </p>
+        <ng-container [ngTemplateOutlet]="note" [ngTemplateOutletContext]="{ $implicit: 4 }" />
       </section>
     </main>
+
+    <ng-template #note let-number>
+      @if (open()) {
+        @let content = notes[number - 1];
+        <div class="note" role="note" [attr.aria-labelledby]="'note-' + number">
+          <p class="note-title" [id]="'note-' + number">
+            <span class="number">{{ number }}</span> {{ content.title }}
+          </p>
+          <p>{{ content.choice }}</p>
+          <p>Compromis : {{ content.tradeoff }}</p>
+        </div>
+      }
+    </ng-template>
   `,
 })
-export class App {}
+export class App {
+  protected readonly notes = PLAN_NOTES;
+  protected readonly open = signal(false);
+  private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
+
+  protected close(): void {
+    if (!this.open()) return;
+    this.open.set(false);
+    // Safari ne donne pas le focus à un bouton cliqué.
+    this.toggle().nativeElement.focus();
+  }
+}
