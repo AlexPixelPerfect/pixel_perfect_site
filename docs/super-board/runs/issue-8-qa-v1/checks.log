@@ -1,0 +1,7 @@
+Carte #8, QA v1, code teste : 4dac839 (src inchange), Chromium seulement
+lint propre · unitaires 11/11 · e2e 30/30, puis 150/150 en repetant 5 fois
+AC1/AC2 : les 8 combinaisons de zones, a la souris : recherche, selection, enregistrement et annulation fonctionnent
+AC4 : au clavier, focus visible sur chaque controle, ancien et moderne ; 2 ordres de remplacement
+Axe, page entiere : 0 erreur et 0 debordement aux 3 tailles x 4 etapes · 0 erreur console ou HTTP
+Recherche : " NORD " 2 · "échelle" 1 · "echelle" (sans accent) 0 · "<b>" 0 · vide 4
+Mutations du code, suite e2e : 7 sur 13 detectees avant les tests de QA, 13 sur 13 apres

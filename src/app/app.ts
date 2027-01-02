@@ -1,11 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { measure, type Measure } from './measure';
+import { MigrationDemo } from './migration-demo';
 import { PLAN_NOTES } from './plan-notes';
 
 @Component({
   selector: 'app-root',
-  imports: [NgTemplateOutlet],
+  imports: [MigrationDemo, NgTemplateOutlet],
   host: { '(document:keydown.escape)': 'close()' },
   template: `
     <main [class.plan]="open()">
@@ -41,6 +42,7 @@ import { PLAN_NOTES } from './plan-notes';
         </article>
         <ng-container [ngTemplateOutlet]="note" [ngTemplateOutletContext]="{ $implicit: 3 }" />
       </section>
+      <section class="demo"><app-migration-demo /></section>
       <section class="way">
         <p data-mark="4">
           Construire vite est important. Construire durablement l’est encore davantage.
