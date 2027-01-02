@@ -6,8 +6,93 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
+    <!-- Pas d’affichage avant la lecture du script d’ouverture : la page nette clignoterait. -->
+    <link rel="expect" href="#ouverture" blocking="render" />
   </head>
   <body>
     <app-root></app-root>
+    <!--
+      Ouverture du flou au net. En ligne et après la page : la copie couvre le texte avant le premier
+      affichage, sans attendre Angular. Sans JavaScript, la page reste telle quelle.
+    -->
+    <script id="ouverture">
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          if (sessionStorage.getItem('ouverture')) return;
+          sessionStorage.setItem('ouverture', 'vue');
+        } catch {
+          return; // Stockage refusé : impossible de garantir une seule fois par session.
+        }
+
+        const width = document.documentElement.clientWidth;
+        const height = innerHeight;
+        const copy = Object.assign(document.createElement('canvas'), { width, height });
+        const ink = copy.getContext('2d');
+        const layer = document.createElement('canvas');
+        const pen = layer.getContext('2d');
+        if (!ink || !pen) return;
+
+        // Copie de la partie visible : fond, bordures et mots, à leur place exacte.
+        const background = getComputedStyle(document.body).backgroundColor;
+        ink.fillStyle = background;
+        ink.fillRect(0, 0, width, height);
+        const nodes = document.createTreeWalker(document.querySelector('app-root'), 5); // éléments et textes
+        while (nodes.nextNode()) {
+          const node = nodes.currentNode;
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            const box = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            const [top, right, bottom, left] = ['Top', 'Right', 'Bottom', 'Left'].map((side) =>
+              parseFloat(style[`border${side}Width`]),
+            );
+            ink.fillStyle = style.borderBottomColor;
+            ink.fillRect(box.left, box.top, box.width, top);
+            ink.fillRect(box.right - right, box.top, right, box.height);
+            ink.fillRect(box.left, box.bottom - bottom, box.width, bottom);
+            ink.fillRect(box.left, box.top, left, box.height);
+            continue;
+          }
+          const style = getComputedStyle(node.parentElement);
+          ink.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          ink.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+          ink.fillStyle = style.color;
+          const ascent = ink.measureText('').fontBoundingBoxAscent;
+          for (const word of node.data.matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(node, word.index);
+            range.setEnd(node, word.index + word[0].length);
+            const box = range.getBoundingClientRect();
+            if (box.width) ink.fillText(word[0], box.left, box.top + ascent);
+          }
+        }
+
+        const draw = (size) => {
+          layer.width = Math.ceil(width / size);
+          layer.height = Math.ceil(height / size);
+          layer.style.width = `${layer.width * size}px`;
+          layer.style.height = `${layer.height * size}px`;
+          // Le dernier rang dépasse de la copie : sans fond, la page nette s'y verrait.
+          pen.fillStyle = background;
+          pen.fillRect(0, 0, layer.width, layer.height);
+          pen.imageSmoothingQuality = 'high';
+          pen.drawImage(copy, 0, 0, width / size, height / size);
+        };
+        // Styles en ligne : la feuille de styles complète peut arriver après le calque.
+        layer.style.cssText =
+          'position:fixed;top:0;left:0;z-index:1;pointer-events:none;image-rendering:pixelated;transition:opacity .15s';
+        layer.ariaHidden = 'true';
+        draw(72);
+        document.body.append(layer);
+
+        [40, 22, 12, 6].forEach((size, index) => setTimeout(draw, (index + 1) * 160, size));
+        setTimeout(() => (layer.style.opacity = '0'), 800);
+        setTimeout(() => layer.remove(), 950);
+        // La copie est fixe : dès que le visiteur agit, la vraie page reprend la main.
+        for (const action of ['scroll', 'resize', 'pointerdown', 'keydown']) {
+          addEventListener(action, () => layer.remove(), { once: true, passive: true });
+        }
+      })();
+    </script>
   </body>
 </html>

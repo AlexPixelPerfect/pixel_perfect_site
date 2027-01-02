@@ -1,0 +1,54 @@
+Carte #6, QA v1, code teste : 6644dc2 (src inchange), Chromium seulement
+
+lint : propre · unitaires : 11/11 · e2e : 23/23, puis 115/115 en repetant 5 fois
+
+AC1, duree du calque (pose -> retrait), 15 ouvertures par ligne, processeur ralenti par Chromium (cpu/N)
+mobile 375x667 dpr3 cpu/1 n=15 over1200=0 min 951 max 964
+mobile 375x667 dpr3 cpu/4 n=15 over1200=0 min 952 max 1113
+mobile 375x667 dpr3 cpu/6 n=15 over1200=1 min 951 max 1394
+mobile 375x667 dpr1 cpu/1 n=15 over1200=0 min 950 max 958
+mobile 375x667 dpr1 cpu/4 n=15 over1200=1 min 950 max 1228
+mobile 375x667 dpr1 cpu/6 n=15 over1200=0 min 950 max 1135
+tablet 1024x768 dpr3 cpu/1 n=15 over1200=0 min 950 max 961
+tablet 1024x768 dpr3 cpu/4 n=15 over1200=0 min 951 max 1140
+tablet 1024x768 dpr3 cpu/6 n=15 over1200=0 min 953 max 1189
+desktop 1920x1080 dpr1 cpu/1 n=15 over1200=0 min 950 max 958
+desktop 1920x1080 dpr1 cpu/4 n=15 over1200=1 min 951 max 1256
+desktop 1920x1080 dpr1 cpu/6 n=15 over1200=0 min 953 max 1066
+desktop 1920x1080 dpr3 cpu/1 n=15 over1200=0 min 950 max 958
+desktop 1920x1080 dpr3 cpu/4 n=15 over1200=1 min 951 max 1210
+desktop 1920x1080 dpr3 cpu/6 n=15 over1200=0 min 953 max 1128
+Temoin : minuteur de 950 ms sous le meme ralenti
+cpu/4 opening n=25 median 961 p90 1139 max 1214 over1200 1
+cpu/4 site, no opening n=25 median 1925 p90 1936 max 2005 over1200 25
+cpu/4 blank page n=25 median 1718 p90 1723 max 1724 over1200 25
+cpu/6 opening n=25 median 1018 p90 1086 max 1102 over1200 0
+cpu/6 site, no opening n=25 median 2065 p90 2084 max 2121 over1200 25
+cpu/6 blank page n=25 median 1718 p90 1726 max 1729 over1200 25
+Lecture : sous ralenti, une page vide sans code du site declenche ce minuteur vers 1720 ms.
+Le ralenti simule retarde donc les minuteurs a lui seul. Aucun appareil lent reel teste.
+
+AC2 a AC4 et actions du visiteur
+reduced {"o":[],"fp":44,"canv":0,"sx":0,"y":0,} errs 0 
+storage refused {"o":[],"fp":44,"canv":0,"sx":0,"y":0,} errs 0 
+session {"o":[{"shown":42,"dur":956}],"fp":56,"canv":0,"sx":0,"y":0,} errs 0 
+  reload 0
+  again 0
+  back 0
+  new tab 1
+act wheel {"o":[{"shown":40,"dur":40}],"fp":52,"canv":0,"sx":0,"y":120,} errs 0 
+act click {"o":[{"shown":41,"dur":21}],"fp":52,"canv":0,"sx":0,"y":0,} errs 0 
+act key {"o":[{"shown":42,"dur":20}],"fp":56,"canv":0,"sx":0,"y":0,} errs 0 
+act resize {"o":[{"shown":42,"dur":34}],"fp":56,"canv":0,"sx":0,"y":0,} errs 0 
+btn  Voir le plan  1
+click through: canvas 0 <button type="button"> Fermer le plan </button>
+nojs desktop 638 true 0
+nojs tablet 638 true 0
+nojs mobile 638 true 0
+desktop end canvas 0
+tablet end canvas 0
+mobile end canvas 0
+
+Mutations du build, e2e/ouverture.spec.ts : 13 sur 13 detectees
+Avant correction des tests, 4 des 10 premieres passaient : localStorage, touche ignoree, stockage refuse, calque bloquant les clics.
+Page finale identique au pixel pres a celle de staging@1fd80c9, aux 3 tailles
