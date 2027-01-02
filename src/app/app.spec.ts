@@ -12,6 +12,15 @@ async function render(): Promise<HTMLElement> {
 const texts = (page: HTMLElement, selector: string) =>
   Array.from(page.querySelectorAll(selector), (element) => element.textContent?.trim());
 
+// jsdom ne calcule aucune mise en page : les cotes sont testées dans un vrai navigateur, par e2e.
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe = vi.fn();
+    disconnect = vi.fn();
+  },
+);
+
 describe('App', () => {
   it("affiche le nom de l'auteur comme titre principal", async () => {
     expect(texts(await render(), 'h1')).toEqual(['Alexis Le Metayer']);

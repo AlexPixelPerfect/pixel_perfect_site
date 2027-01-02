@@ -1,0 +1,85 @@
+QA #5, round 1, code at 36ca9c6 (2027-01-02)
+pnpm lint         clean
+pnpm test         10 passed
+pnpm build:pages  1 route prerendered
+pnpm e2e          10 passed
+
+== Shown line against the block, Chromium only. real = getBoundingClientRect, contrast = recomputed from canvas pixels [lowest, highest]
+== 11 widths x pixel ratios 1, 1.5 and 3; blocks detailed at ratio 1
+dpr 1 w 320 ok 4/4 overflow 0 errs 0 [{"real":[254.547,138.938],"shown":"255|139|44|9,8","contrast":[9.801,9.801],"ok":true},{"real":[288,312.719],"shown":"288|313|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[288,341.875],"shown":"288|342|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[288,194.75],"shown":"288|195|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 375 ok 4/4 overflow 0 errs 0 [{"real":[254.547,138.938],"shown":"255|139|44|9,8","contrast":[9.801,9.801],"ok":true},{"real":[343,286.375],"shown":"343|286|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[343,286.375],"shown":"343|286|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[343,194.75],"shown":"343|195|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 768 ok 4/4 overflow 0 errs 0 [{"real":[390.719,190.813],"shown":"391|191|72|9,8","contrast":[9.801,9.801],"ok":true},{"real":[721.938,178.188],"shown":"722|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[721.938,178.188],"shown":"722|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 860 ok 4/4 overflow 0 errs 0 [{"real":[432.453,206.75],"shown":"432|207|81|9,8","contrast":[9.801,9.801],"ok":true},{"real":[808.406,178.188],"shown":"808|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[808.406,178.188],"shown":"808|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 861 ok 4/4 overflow 0 errs 0 [{"real":[432.938,206.906],"shown":"433|207|81|9,8","contrast":[9.801,9.801],"ok":true},{"real":[809.344,178.188],"shown":"809|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[809.344,178.188],"shown":"809|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 1024 ok 4/4 overflow 0 errs 0 [{"real":[506.938,235.094],"shown":"507|235|96|9,8","contrast":[9.801,9.801],"ok":true},{"real":[962.563,178.188],"shown":"963|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[962.563,178.188],"shown":"963|178|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 1199 ok 4/4 overflow 0 errs 0 [{"real":[586.406,265.344],"shown":"586|265|113|9,8","contrast":[9.801,9.801],"ok":true},{"real":[1127.063,151.844],"shown":"1127|152|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[1127.063,151.844],"shown":"1127|152|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 1200 ok 4/4 overflow 0 errs 0 [{"real":[586.891,265.531],"shown":"587|266|113|9,8","contrast":[9.801,9.801],"ok":true},{"real":[374,433.438],"shown":"374|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[374,433.438],"shown":"374|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 1280 ok 4/4 overflow 0 errs 0 [{"real":[623.203,279.375],"shown":"623|279|120|9,8","contrast":[9.801,9.801],"ok":true},{"real":[411.609,433.438],"shown":"412|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[411.609,433.438],"shown":"412|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 1440 ok 4/4 overflow 0 errs 0 [{"real":[695.859,307.031],"shown":"696|307|135|9,8","contrast":[9.801,9.801],"ok":true},{"real":[490,433.438],"shown":"490|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[490,433.438],"shown":"490|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1 w 1920 ok 4/4 overflow 0 errs 0 [{"real":[698.953,308.219],"shown":"699|308|136|9,8","contrast":[9.801,9.801],"ok":true},{"real":[520,433.438],"shown":"520|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[520,433.438],"shown":"520|433|27 et 17|9,8","contrast":[9.801,9.801],"ok":true},{"real":[465.75,157.563],"shown":"466|158|24|9,8","contrast":[9.801,9.801],"ok":true}]
+dpr 1.5 w 320 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 375 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 768 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 860 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 861 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 1024 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 1199 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 1200 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 1280 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 1440 ok 4/4 overflow 0 errs 0 
+dpr 1.5 w 1920 ok 4/4 overflow 0 errs 0 
+dpr 3 w 320 ok 4/4 overflow 0 errs 0 
+dpr 3 w 375 ok 4/4 overflow 0 errs 0 
+dpr 3 w 768 ok 4/4 overflow 0 errs 0 
+dpr 3 w 860 ok 4/4 overflow 0 errs 0 
+dpr 3 w 861 ok 4/4 overflow 0 errs 0 
+dpr 3 w 1024 ok 4/4 overflow 0 errs 0 
+dpr 3 w 1199 ok 4/4 overflow 0 errs 0 
+dpr 3 w 1200 ok 4/4 overflow 0 errs 0 
+dpr 3 w 1280 ok 4/4 overflow 0 errs 0 
+dpr 3 w 1440 ok 4/4 overflow 0 errs 0 
+dpr 3 w 1920 ok 4/4 overflow 0 errs 0 
+sweep: 183 widths, 0 stale two frames after the resize, page errors 0 []
+closed: measures 0
+resized while closed, reopened: ok 4/4
+text enlarged:  [[true,"360|179|66|9,8"],[true,"658|378|27 et 30|9,8"],[true,"658|378|27 et 30|9,8"],[true,"466|158|24|9,8"]]
+axe desktop []
+axe tablet []
+axe mobile []
+
+== Broken on purpose, then restored (x = test that failed)
+== width floored instead of rounded
+      Tests  10 passed (10)
+  x   8 [chromium] › e2e\site.spec.ts:106:3 › plan annoté › les cotes sont celles des blocs et suivent la taille de la fenêtre (4.4s)
+  1 failed
+  9 passed (10.1s)
+== height ceiled instead of rounded
+      Tests  10 passed (10)
+  x   8 [chromium] › e2e\site.spec.ts:106:3 › plan annoté › les cotes sont celles des blocs et suivent la taille de la fenêtre (4.4s)
+  1 failed
+  9 passed (10.1s)
+== measured once, resize ignored
+      Tests  10 passed (10)
+  x   8 [chromium] › e2e\site.spec.ts:106:3 › plan annoté › les cotes sont celles des blocs et suivent la taille de la fenêtre (4.4s)
+  1 failed
+  9 passed (10.0s)
+== green weight wrong in luminance
+ Failed Tests 6 
+      Tests  6 failed | 4 passed (10)
+  x   8 [chromium] › e2e\site.spec.ts:106:3 › plan annoté › les cotes sont celles des blocs et suivent la taille de la fenêtre (4.4s)
+  1 failed
+  9 passed (10.0s)
+== no gamma
+ Failed Tests 6 
+      Tests  6 failed | 4 passed (10)
+  x   8 [chromium] › e2e\site.spec.ts:106:3 › plan annoté › les cotes sont celles des blocs et suivent la taille de la fenêtre (4.4s)
+  1 failed
+  9 passed (10.0s)
+== background always white
+      Tests  10 passed (10)
+  x   8 [chromium] › e2e\site.spec.ts:106:3 › plan annoté › les cotes sont celles des blocs et suivent la taille de la fenêtre (4.4s)
+  1 failed
+  9 passed (10.0s)
+== contrast rounded to nearest instead of down
+      Tests  10 passed (10)
+  10 passed (5.1s)

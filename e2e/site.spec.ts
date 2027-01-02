@@ -103,6 +103,82 @@ test.describe('plan annoté', () => {
     });
   }
 
+  test('les cotes sont celles des blocs et suivent la taille de la fenêtre', async ({ page }) => {
+    const shown = () => page.locator('.measure').allInnerTexts();
+    // Attendu lu à part : tailles par Playwright, textes et contraste fixés par les styles.
+    const expected = async (texts: string[]) => {
+      const lines: string[] = [];
+      for (const [index, text] of texts.entries()) {
+        const box = await page.locator(`[data-mark="${index + 1}"]`).boundingBox();
+        if (!box) throw new Error(`bloc ${index + 1} invisible`);
+        const size = `${Math.round(box.width)} × ${Math.round(box.height)} px`;
+        lines.push(
+          `Mesuré sur votre écran : ${size}, texte ${text} px, contraste hors quadrillage 9,8 pour 1.`,
+        );
+      }
+      return lines;
+    };
+    const matches = (texts: string[]) =>
+      expect(async () => expect(await shown()).toEqual(await expected(texts))).toPass({
+        timeout: 5000,
+      });
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page);
+    await matches(['120', '27 et 17', '27 et 17', '24']);
+    const wide = await shown();
+
+    await page.setViewportSize({ width: 375, height: 800 });
+    await matches(['44', '27 et 17', '27 et 17', '24']);
+    const narrow = await shown();
+    for (const [index, line] of narrow.entries()) expect(line).not.toBe(wide[index]);
+  });
+
+  for (const width of [1200, 1280, 1920]) {
+    test(`à ${width} px, les notes n'étirent pas les blocs projet`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page);
+      await expect(page.locator('.measure')).toHaveCount(4);
+
+      const heights = () =>
+        page
+          .locator('article')
+          .evaluateAll((blocks) => blocks.map((block) => block.getBoundingClientRect().height));
+      const withNotes = await heights();
+      await page.addStyleTag({ content: '.note { display: none; }' });
+
+      expect(withNotes).toEqual(await heights());
+    });
+  }
+
+  test('à 1920 px, le quadrillage couvre la page de bord à bord', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 800 });
+    await open(page);
+
+    const screenshot = (await page.screenshot({ fullPage: true })).toString('base64');
+    // Une case fait 24 px : chaque carré de 24 px pris dans un coin contient du bleu et des lignes.
+    const colors = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = new OffscreenCanvas(image.width, image.height);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('canvas indisponible');
+      context.drawImage(image, 0, 0);
+      const [right, bottom] = [image.width - 24, image.height - 24];
+      return [
+        [0, 0],
+        [right, 0],
+        [0, bottom],
+        [right, bottom],
+      ].map(
+        ([x, y]) => new Set(new Uint32Array(context.getImageData(x, y, 24, 24).data.buffer)).size,
+      );
+    }, screenshot);
+
+    for (const count of colors) expect(count).toBeGreaterThan(1);
+  });
+
   for (const way of ['bouton', 'Échap']) {
     test(`${way} ferme le plan et rend le focus au bouton`, async ({ page }) => {
       await open(page);
