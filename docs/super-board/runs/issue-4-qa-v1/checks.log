@@ -1,0 +1,64 @@
+QA #4, round 1, code at e71d1ab (2027-01-02)
+pnpm lint         clean
+pnpm test         3 passed
+pnpm build:pages  1 route prerendered
+pnpm e2e          9 passed
+Keyboard          Enter opens, Space closes, Escape on a closed plan leaves focus alone; Escape closed the plan 50 times out of 50 at 1024 px
+JavaScript off    button hidden
+
+== Widths, plan open (overlaps = blocks or notes covering each other; after = focused button text, notes left after Escape)
+{"width":320,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+{"width":375,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+[[{"n":"1","t":"Alexis Le Metayer","r":[16,36,271,175]},{"n":"2","t":"Moderniser sans arrêter de liv","r":[16,617,359,903]},{"n":"3","t":"Une seule porte d’entrée, bien","r":[16,1082,359,1369]},{"n":"4","t":"Construire vite est important.","r":[16,1581,359,1776]}],[{"n":"1","t":"1 Titre","r":[16,267,359,386]},{"n":"2","t":"2 Projet : migration","r":[16,923,359,1042]},{"n":"3","t":"3 Projet : authentification","r":[16,1389,359,1508]},{"n":"4","t":"4 Façon de travailler","r":[16,1796,359,1915]}]]
+{"width":768,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+{"width":1024,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+[[{"n":"1","t":"Alexis Le Metayer","r":[31,36,538,271]},{"n":"2","t":"Moderniser sans arrêter de liv","r":[31,606,993,784]},{"n":"3","t":"Une seule porte d’entrée, bien","r":[31,917,993,1095]},{"n":"4","t":"Construire vite est important.","r":[31,1261,496,1419]}],[{"n":"1","t":"1 Titre","r":[31,291,993,364]},{"n":"2","t":"2 Projet : migration","r":[31,804,993,877]},{"n":"3","t":"3 Projet : authentification","r":[31,1115,993,1188]},{"n":"4","t":"4 Façon de travailler","r":[31,1439,993,1512]}]]
+{"width":1199,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+{"width":1200,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+{"width":1280,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+[[{"n":"1","t":"Alexis Le Metayer","r":[38,36,662,315]},{"n":"2","t":"Moderniser sans arrêter de liv","r":[38,582,450,868]},{"n":"3","t":"Une seule porte d’entrée, bien","r":[490,582,902,868]},{"n":"4","t":"Construire vite est important.","r":[38,941,504,1099]}],[{"n":"1","t":"1 Titre","r":[942,36,1242,155]},{"n":"2","t":"2 Projet : migration","r":[942,582,1242,701]},{"n":"3","t":"3 Projet : authentification","r":[942,725,1242,868]},{"n":"4","t":"4 Façon de travailler","r":[942,941,1242,1060]}]]
+{"width":1920,"closedOv":0,"openOv":0,"overlaps":[],"axe":[],"errs":[],"after":["Voir le plan",0]}
+esc closed focus BODY
+Enter 4
+Space 0
+3x 4
+escape x50 at 1024, failures: 0
+nojs button visible false
+
+== axe contrast. The grid gradient stops axe from judging 23 text nodes; grid removed, it can.
+375 as built {"violations":[],"contrastIncomplete":23,"contrastPassed":4}
+375 grid removed, same blue {"violations":[],"contrastIncomplete":0,"contrastPassed":27}
+375 grid removed, lightest grid-line blue {"violations":[],"contrastIncomplete":0,"contrastPassed":27}
+375 control: grid removed, pale yellow {"violations":["color-contrast"],"contrastIncomplete":0,"contrastPassed":4}
+1280 as built {"violations":[],"contrastIncomplete":23,"contrastPassed":4}
+1280 grid removed, same blue {"violations":[],"contrastIncomplete":0,"contrastPassed":27}
+1280 grid removed, lightest grid-line blue {"violations":[],"contrastIncomplete":0,"contrastPassed":27}
+1280 control: grid removed, pale yellow {"violations":["color-contrast"],"contrastIncomplete":0,"contrastPassed":4}
+
+== Broken on purpose, then restored (x = test that failed)
+== focus not returned
+  x  9 [chromium] › e2e\site.spec.ts:107:5 › plan annoté › Échap ferme le plan et rend le focus au bouton (5.3s)
+    Error: expect(locator).toBeFocused() failed
+  1 failed
+  8 passed (9.8s)
+      Tests  3 passed (3)
+== Escape handler removed
+  x  9 [chromium] › e2e\site.spec.ts:107:5 › plan annoté › Échap ferme le plan et rend le focus au bouton (5.3s)
+    Error: expect(locator).toHaveCount(expected) failed
+  1 failed
+  8 passed (9.9s)
+      Tests  3 passed (3)
+== note 3 renders as note 2
+  9 passed (4.8s)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 2 passed (3)
+== low contrast plan
+  9 passed (4.7s)
+      Tests  3 passed (3)
+== note wider than 375
+  x  6 [chromium] › e2e\site.spec.ts:79:5 › plan annoté › à 375 px, chaque note suit son élément, sans débordement ni erreur axe (377ms)
+  x  7 [chromium] › e2e\site.spec.ts:79:5 › plan annoté › à 1280 px, chaque note suit son élément, sans débordement ni erreur axe (443ms)
+  2 failed
+  7 passed (5.7s)
+      Tests  3 passed (3)
+'low contrast plan' was NOT caught: see the axe contrast section.
