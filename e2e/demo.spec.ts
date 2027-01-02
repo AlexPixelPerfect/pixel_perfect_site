@@ -3,12 +3,22 @@ import { expect, type Page, test } from '@playwright/test';
 
 const ZONES = ['Recherche', 'Liste', 'Fiche'];
 const demo = (page: Page) => page.locator('app-migration-demo');
+const loans = (page: Page) => demo(page).getByRole('list', { name: 'Prêts' });
+
+/** Seules les zones citées sont modernes ; à l'écran, elles suivent l'ordre de ZONES. */
+const expectModern = (page: Page, zones: string[]) =>
+  expect(demo(page).locator('.zone')).toHaveClass(
+    ZONES.map((zone) => (zones.includes(zone) ? /\bmodern\b/ : /^(?!.*\bmodern\b)/)),
+  );
 
 /** Avance avec Tab jusqu'à l'élément voulu, comme un visiteur sans souris. */
 async function tabTo(page: Page, name: string, role: 'button' | 'checkbox' | 'textbox') {
   const target = demo(page).getByRole(role, { name });
   for (let presses = 0; presses < 30; presses++) {
-    if (await target.evaluate((element) => element === document.activeElement)) return;
+    if (await target.evaluate((element) => element === document.activeElement)) {
+      await expect(target).toHaveCSS('outline-style', 'solid');
+      return;
+    }
     await page.keyboard.press('Tab');
   }
   throw new Error(`« ${name} » hors d'atteinte au clavier`);
@@ -43,7 +53,7 @@ for (const order of [ZONES, [...ZONES].reverse()]) {
       await tabTo(page, 'Enregistrer le retour', 'button');
       await page.keyboard.press('Enter');
       await expect(status).toHaveText(`Retour enregistré : ${tool}`);
-      await expect(demo(page).getByRole('list', { name: 'Prêts' })).toContainText('Rendu');
+      await expect(loans(page)).toContainText('Rendu');
       // Le focus reste sur le bouton, qui permet d'annuler.
       await expect(demo(page).getByRole('button', { name: 'Annuler le retour' })).toBeFocused();
     };
@@ -54,7 +64,7 @@ for (const order of [ZONES, [...ZONES].reverse()]) {
       await fromTop(page);
       await tabTo(page, zone, 'checkbox');
       await page.keyboard.press('Space');
-      await expect(demo(page).locator('.zone.modern')).toHaveCount(index + 1);
+      await expectModern(page, order.slice(0, index + 1));
       await useScreen(tools[index + 1]);
     }
   });
@@ -73,6 +83,25 @@ test('la nouvelle recherche suit la frappe, l’ancienne attend le bouton', asyn
   await field.fill('zzz');
   await expect(rows).toHaveCount(0);
   await expect(demo(page).getByRole('status')).toHaveText('Fiches : 0');
+});
+
+test('remplacer une zone ou revenir à l’ancienne garde la saisie et les retours', async ({
+  page,
+}) => {
+  const search = demo(page).getByRole('checkbox', { name: 'Recherche' });
+  await demo(page).getByRole('button', { name: 'Enregistrer le retour' }).click();
+  await demo(page).getByRole('textbox', { name: 'Outil ou équipe' }).fill('perceuse');
+  await expectModern(page, []);
+
+  await search.check();
+  await expectModern(page, ['Recherche']);
+  await expect(loans(page)).toHaveText(/^\s*Perceuse\s*Équipe Nord\s*Rendu\s*$/);
+
+  await search.uncheck();
+  await expectModern(page, []);
+  await demo(page).getByRole('button', { name: 'Annuler le retour' }).click();
+  await expect(demo(page).getByRole('status')).toHaveText('Retour annulé : Perceuse');
+  await expect(loans(page)).toContainText('En prêt');
 });
 
 for (const width of [320, 1280]) {
