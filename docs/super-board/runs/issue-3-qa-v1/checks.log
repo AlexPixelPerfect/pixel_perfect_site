@@ -1,0 +1,8 @@
+QA #3, round 1, code at ff51c64 (2027-01-02)
+pnpm lint         clean
+pnpm test         2 passed
+pnpm build:pages  1 route prerendered
+pnpm e2e          5 passed (includes axe: no serious or critical violation)
+Viewports         1920, 1280, 1024, 375, 320 px, JavaScript on and off: overflow 0, no clipped text, no console error, 92 words
+Static HTML       name, tagline, both projects and closing sentence present in dist index.html
+Broken on purpose second h3 renamed to h4, main min-width 1400px: 1 unit test and 3 e2e tests fail; restored, 5 e2e pass
