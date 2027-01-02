@@ -1,5 +1,7 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { PLAN_NOTES } from './plan-notes';
 
 async function render(): Promise<HTMLElement> {
   const fixture = TestBed.createComponent(App);
@@ -20,5 +22,19 @@ describe('App', () => {
       'Moderniser sans arrêter de livrer',
       'Une seule porte d’entrée, bien gardée',
     ]);
+  });
+
+  it('ouvre une note par élément numéroté, sans numéro orphelin', async () => {
+    const page = await render();
+    expect(texts(page, '.note')).toEqual([]);
+
+    page.querySelector('button')?.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    const marks = Array.from(page.querySelectorAll('[data-mark]'), (element) =>
+      element.getAttribute('data-mark'),
+    );
+    expect(marks).toEqual(PLAN_NOTES.map((_, index) => `${index + 1}`));
+    expect(texts(page, '.note .number')).toEqual(marks);
   });
 });

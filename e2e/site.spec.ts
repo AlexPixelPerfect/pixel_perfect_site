@@ -1,5 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+
+async function blockingViolations(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations
+    .filter(({ impact }) => impact === 'serious' || impact === 'critical')
+    .map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(({ target }) => target) }));
+}
 
 test('la page répond en 200 et charge ses scripts et ses styles', async ({ page }) => {
   const failures: string[] = [];
@@ -22,12 +29,7 @@ test('la page répond en 200 et charge ses scripts et ses styles', async ({ page
 test("la page n'a aucune erreur axe sérieuse ou critique", async ({ page }) => {
   await page.goto('./');
 
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  const blocking = violations
-    .filter(({ impact }) => impact === 'serious' || impact === 'critical')
-    .map(({ id, impact, nodes }) => ({ id, impact, targets: nodes.map(({ target }) => target) }));
-
-  expect(blocking).toEqual([]);
+  expect(await blockingViolations(page)).toEqual([]);
 });
 
 test.describe('JavaScript désactivé', () => {
@@ -62,3 +64,58 @@ for (const width of [375, 1280]) {
     expect(overflow).toBe(0);
   });
 }
+
+test.describe('plan annoté', () => {
+  const open = async (page: Page) => {
+    await page.goto('./');
+    // Le bouton ne répond qu'une fois la page hydratée.
+    await expect(async () => {
+      await page.getByRole('button', { name: 'Voir le plan' }).click({ timeout: 500 });
+      await expect(page.getByRole('note').first()).toBeVisible({ timeout: 500 });
+    }).toPass();
+  };
+
+  for (const width of [375, 1280]) {
+    test(`à ${width} px, chaque note suit son élément, sans débordement ni erreur axe`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page);
+
+      const notes = page.getByRole('note');
+      await expect(notes).toHaveCount(4);
+      for (const note of await notes.all()) {
+        const number = await note.locator('.number').innerText();
+        const element = page.locator(`[data-mark="${number}"]`);
+        await expect(element).toHaveCount(1);
+        const [block, box] = [await element.boundingBox(), await note.boundingBox()];
+        if (!block || !box) throw new Error(`note ${number} invisible`);
+        if (width === 375) expect(box.y).toBeGreaterThanOrEqual(block.y + block.height);
+        else expect(box.x).toBeGreaterThanOrEqual(block.x + block.width);
+      }
+
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ).toBe(0);
+      expect(await blockingViolations(page)).toEqual([]);
+    });
+  }
+
+  for (const way of ['bouton', 'Échap']) {
+    test(`${way} ferme le plan et rend le focus au bouton`, async ({ page }) => {
+      await open(page);
+
+      const close = page.getByRole('button', { name: 'Fermer le plan' });
+      if (way === 'bouton') await close.click();
+      else {
+        await close.blur();
+        await page.keyboard.press('Escape');
+      }
+
+      await expect(page.getByRole('note')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Voir le plan' })).toBeFocused();
+    });
+  }
+});
