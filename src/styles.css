@@ -71,9 +71,10 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* Sans JavaScript, le bouton ne ferait rien. */
+/* Sans JavaScript, le bouton et la mini-démo ne feraient rien. */
 @media (scripting: none) {
-  button {
+  button,
+  .demo {
     display: none;
   }
 }
