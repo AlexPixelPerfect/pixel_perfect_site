@@ -49,6 +49,7 @@ test.describe('JavaScript désactivé', () => {
       'Une seule porte d’entrée, bien gardée',
     ]);
     await expect(page.getByText('Construire durablement')).toBeVisible();
+    await expect(page.locator('canvas')).toHaveCount(0);
   });
 });
 
