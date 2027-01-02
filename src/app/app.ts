@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { measure, type Measure } from './measure';
 import { PLAN_NOTES } from './plan-notes';
 
 @Component({
@@ -57,6 +58,13 @@ import { PLAN_NOTES } from './plan-notes';
           </p>
           <p>{{ content.choice }}</p>
           <p>Compromis : {{ content.tradeoff }}</p>
+          @if (measures()[number - 1]; as size) {
+            <p class="measure">
+              Mesuré sur votre écran : {{ size.width }} × {{ size.height }} px, texte
+              {{ size.textSizes.join(' et ') }} px, contraste hors quadrillage
+              {{ size.contrast.toLocaleString('fr-FR') }} pour 1.
+            </p>
+          }
         </div>
       }
     </ng-template>
@@ -65,7 +73,24 @@ import { PLAN_NOTES } from './plan-notes';
 export class App {
   protected readonly notes = PLAN_NOTES;
   protected readonly open = signal(false);
+  /** La mesure n est à l'index n - 1, comme les notes. Vide tant que le plan est fermé. */
+  protected readonly measures = signal<readonly Measure[]>([]);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly toggle = viewChild.required<ElementRef<HTMLButtonElement>>('toggle');
+
+  constructor() {
+    effect((onCleanup) => {
+      if (!this.open()) return;
+      const blocks = Array.from(this.host.nativeElement.querySelectorAll('[data-mark]'));
+      // Appelé une première fois dès l'affichage du plan, puis à chaque changement de taille.
+      const observer = new ResizeObserver(() => this.measures.set(blocks.map(measure)));
+      for (const block of blocks) observer.observe(block, { box: 'border-box' });
+      onCleanup(() => {
+        observer.disconnect();
+        this.measures.set([]);
+      });
+    });
+  }
 
   protected close(): void {
     if (!this.open()) return;

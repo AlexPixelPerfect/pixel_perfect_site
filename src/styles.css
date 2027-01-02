@@ -208,6 +208,12 @@ body:has(.plan) {
   font-weight: 650;
 }
 
+.measure {
+  margin-top: 4px;
+  color: #ffe08a;
+  font-variant-numeric: tabular-nums;
+}
+
 .number {
   top: 0;
   left: 0;

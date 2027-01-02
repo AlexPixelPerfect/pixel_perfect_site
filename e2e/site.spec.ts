@@ -103,6 +103,37 @@ test.describe('plan annoté', () => {
     });
   }
 
+  test('les cotes sont celles des blocs et suivent la taille de la fenêtre', async ({ page }) => {
+    const shown = () => page.locator('.measure').allInnerTexts();
+    // Attendu lu à part : tailles par Playwright, textes et contraste fixés par les styles.
+    const expected = async (texts: string[]) => {
+      const lines: string[] = [];
+      for (const [index, text] of texts.entries()) {
+        const box = await page.locator(`[data-mark="${index + 1}"]`).boundingBox();
+        if (!box) throw new Error(`bloc ${index + 1} invisible`);
+        const size = `${Math.round(box.width)} × ${Math.round(box.height)} px`;
+        lines.push(
+          `Mesuré sur votre écran : ${size}, texte ${text} px, contraste hors quadrillage 9,8 pour 1.`,
+        );
+      }
+      return lines;
+    };
+    const matches = (texts: string[]) =>
+      expect(async () => expect(await shown()).toEqual(await expected(texts))).toPass({
+        timeout: 5000,
+      });
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await open(page);
+    await matches(['120', '27 et 17', '27 et 17', '24']);
+    const wide = await shown();
+
+    await page.setViewportSize({ width: 375, height: 800 });
+    await matches(['44', '27 et 17', '27 et 17', '24']);
+    const narrow = await shown();
+    for (const [index, line] of narrow.entries()) expect(line).not.toBe(wide[index]);
+  });
+
   for (const way of ['bouton', 'Échap']) {
     test(`${way} ferme le plan et rend le focus au bouton`, async ({ page }) => {
       await open(page);
