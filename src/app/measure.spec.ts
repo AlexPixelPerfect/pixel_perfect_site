@@ -1,4 +1,4 @@
-import { contrastRatio } from './measure';
+import { contrastRatio, measure } from './measure';
 
 describe('contrastRatio', () => {
   // Valeurs de référence WCAG 2, arrondies au centième.
@@ -18,5 +18,19 @@ describe('contrastRatio', () => {
   ])('%s', (_, color, background, expected) => {
     expect(contrastRatio(color, background)).toBeCloseTo(expected, 2);
     expect(contrastRatio(background, color)).toBeCloseTo(expected, 2);
+  });
+});
+
+describe('measure', () => {
+  it('arrondit le contraste vers le bas : 4,48 donne 4,4 et jamais 4,5', () => {
+    const block = document.createElement('p');
+    block.style.color = 'rgb(119, 119, 119)';
+    block.style.backgroundColor = 'rgb(255, 255, 255)';
+    document.body.append(block);
+
+    const { contrast } = measure(block);
+    block.remove();
+
+    expect(contrast).toBe(4.4);
   });
 });

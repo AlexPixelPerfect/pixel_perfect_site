@@ -1,0 +1,72 @@
+QA #5, round 2, code at e623e8a (2027-01-02)
+pnpm lint         clean
+pnpm test         11 passed (1 added by QA: contrast rounding)
+pnpm build:pages  1 route prerendered
+pnpm e2e          14 passed
+
+== Open plan, Chromium only, 12 widths x pixel ratios 1, 1.5 and 3
+match = notes whose size equals getBoundingClientRect rounded, and whose contrast reads 9,8. overlap = blocks or notes that touch.
+art = project block heights. slack = px between the last line of text and the bottom of the block (padding + border = 21).
+noteBottom = bottom of notes 2 and 3, from the top of the project blocks.
+dpr 1 w 320 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[313,342],"slack":[21,21],"noteBottom":[526,1144]} closed grid: none errs 0 320x2375 edge cells without a line 0/222
+dpr 1 w 375 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,286],"slack":[21,21],"noteBottom":[499,1039]} closed grid: none errs 0 375x2201 edge cells without a line 0/212
+dpr 1 w 768 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[178,178],"slack":[21,21],"noteBottom":[298,637]} closed grid: none errs 0 768x1601 edge cells without a line 0/196
+dpr 1 w 1024 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[178,178],"slack":[21,21],"noteBottom":[298,637]} closed grid: none errs 0 1024x1658 edge cells without a line 0/222
+dpr 1 w 1199 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[152,152],"slack":[21,21],"noteBottom":[272,584]} closed grid: none errs 0 1199x1652 edge cells without a line 0/234
+dpr 1 w 1200 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,286],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 1200x1297 edge cells without a line 0/208
+dpr 1 w 1280 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,260],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 1280x1318 edge cells without a line 0/214
+dpr 1 w 1440 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,234],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 1440x1355 edge cells without a line 0/232
+dpr 1 w 1500 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 1500x1356 edge cells without a line 0/236
+dpr 1 w 1501 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 1501x1356 edge cells without a line 0/236
+dpr 1 w 1920 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 1920x1356 edge cells without a line 0/272
+dpr 1 w 2560 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0 2560x1356 edge cells without a line 0/324
+dpr 1.5 w 320 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[313,342],"slack":[21,21],"noteBottom":[526,1144]} closed grid: none errs 0
+dpr 1.5 w 375 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,286],"slack":[21,21],"noteBottom":[499,1039]} closed grid: none errs 0
+dpr 1.5 w 768 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[178,178],"slack":[21,21],"noteBottom":[298,637]} closed grid: none errs 0
+dpr 1.5 w 1024 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[178,178],"slack":[21,21],"noteBottom":[298,637]} closed grid: none errs 0
+dpr 1.5 w 1199 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[152,152],"slack":[21,21],"noteBottom":[272,584]} closed grid: none errs 0
+dpr 1.5 w 1200 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,286],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 1.5 w 1280 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,260],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 1.5 w 1440 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,234],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 1.5 w 1500 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 1.5 w 1501 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 1.5 w 1920 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 1.5 w 2560 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 320 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[313,342],"slack":[21,21],"noteBottom":[526,1144]} closed grid: none errs 0
+dpr 3 w 375 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,286],"slack":[21,21],"noteBottom":[499,1039]} closed grid: none errs 0
+dpr 3 w 768 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[178,178],"slack":[21,21],"noteBottom":[298,637]} closed grid: none errs 0
+dpr 3 w 1024 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[178,178],"slack":[21,21],"noteBottom":[298,637]} closed grid: none errs 0
+dpr 3 w 1199 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[152,152],"slack":[21,21],"noteBottom":[272,584]} closed grid: none errs 0
+dpr 3 w 1200 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,286],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 1280 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[286,260],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 1440 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,234],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 1500 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 1501 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 1920 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+dpr 3 w 2560 {"match":4,"n":4,"overlap":0,"overflow":0,"art":[205,205],"slack":[21,21],"noteBottom":[193,433]} closed grid: none errs 0
+sweep 198 widths, stale 0, overlap/overflow 0
+axe desktop []
+axe tablet []
+axe mobile []
+
+== Broken on purpose, then restored (x = test that failed)
+== contrast rounded to nearest instead of down
+      Tests  1 failed | 10 passed (11)
+ FAIL   pixel-perfect-site  src/app/measure.spec.ts > measure > arrondit le contraste vers le bas : 4,48 donne 4,4 et jamais 4,5
++ Received
+- Expected
+  14 passed (6.3s)
+== project blocks stretched by the notes again
+      Tests  11 passed (11)
+  11 passed (9.1s)
+  3 failed
+  x   9 [chromium] › e2e\site.spec.ts:138:5 › plan annoté › à 1200 px, les notes n'étirent pas les blocs projet (324ms)
+  x  10 [chromium] › e2e\site.spec.ts:138:5 › plan annoté › à 1280 px, les notes n'étirent pas les blocs projet (428ms)
+  x  11 [chromium] › e2e\site.spec.ts:138:5 › plan annoté › à 1920 px, les notes n'étirent pas les blocs projet (393ms)
+[ELIFECYCLE] Command failed with exit code 1.
+== grid back on the 1500 px content
+      Tests  11 passed (11)
+  1 failed
+  13 passed (7.3s)
+  x  12 [chromium] › e2e\site.spec.ts:154:3 › plan annoté › à 1920 px, le quadrillage couvre la page de bord à bord (431ms)
+[ELIFECYCLE] Command failed with exit code 1.
